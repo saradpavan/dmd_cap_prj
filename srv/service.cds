@@ -1,4 +1,4 @@
-using { sap.capire.dmd_sp_2 as db } from '../db/schema';
+using { sap.capire.dmd as db } from '../db/schema';
 
 service DatamigrationService {
 
@@ -159,5 +159,17 @@ service DatamigrationService {
       endDate
 
     };
+
+    entity Users as projection on db.Users{
+      key ID,
+    username,
+    password,    
+    email,        
+    roles,     
+    active
+    };
+
+  action login(username: String, password: String) returns Boolean;
+
 
 }

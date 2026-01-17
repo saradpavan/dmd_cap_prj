@@ -1,15 +1,20 @@
-using { Currency, managed, sap } from '@sap/cds/common';
-namespace sap.capire.dmd_sp_2;
+using { Currency, managed,cuid , sap } from '@sap/cds/common';
+namespace sap.capire.dmd;
 
 /* =======================
    ENUMS
    ======================= */
 
 type WaveStatus : String enum {
-  YET_TO_START = 'YET_TO_START';
-  IN_PROGRESS = 'IN_PROGRESS';
-  COMPLETED = 'COMPLETED';
-  ON_HOLD = 'ON_HOLD';
+  // YET_TO_START = 'YET_TO_START';
+  // IN_PROGRESS = 'IN_PROGRESS';
+  // COMPLETED = 'COMPLETED';
+  // ON_HOLD = 'ON_HOLD';
+
+    YET_TO_START;
+    IN_PROGRESS;
+    COMPLETED;
+    ON_HOLD;
 }
 
 type RagStatus : String enum {
@@ -56,6 +61,12 @@ type mock_name : String enum {
     Cut_over;
 }
 
+type UserRole  : String enum {
+    ADMIN;
+    USER;
+    GUEST;
+}
+
 // type mock_status_  : String enum{
 //     PLANNED;
 //     IN_PROGRESS;    
@@ -67,7 +78,7 @@ type mock_name : String enum {
    MASTER DATA
    ======================= */
 
-entity Waves @(cds.persistence.name: 'Waves') : managed{
+entity Waves @(cds.persistence.name: 'Waves') : cuid ,managed{
   key ID            : Integer  @cds.autoIncrement;
   name              : String(30) @mandatory @assert.unique;
   startDate         : Date;
@@ -299,6 +310,18 @@ entity Objects @(cds.persistence.name: 'Objects') : managed {
 
   status                : LoadStatus;
   rag                   : RagStatus;
+}
+
+
+
+
+entity Users  @(cds.persistence.name: 'Users'): managed {
+    key ID       : Integer @cds.autoIncrement;
+    username     : String(50) @mandatory @assert.unique;
+    password     : String(255) @mandatory;
+    email        : String(100);
+    roles        : UserRole;
+    active       : Boolean;
 }
 
 

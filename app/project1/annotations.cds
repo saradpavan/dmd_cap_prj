@@ -13,6 +13,7 @@ annotate service.Waves with @(
         SelectionVariant : {
             $Type : 'UI.SelectionVariantType',
             SelectOptions : [
+                
             ],
         },
         Text : 'Table View',
@@ -21,35 +22,31 @@ annotate service.Waves with @(
             {
       Position: 10,
       Value   : name,
-      Label   : 'Wave'
+      Label   : '{i18n>Wave}'
     },
     {
       Position: 20,
       Value   : status,
 
-      Criticality: StatusCriticality
+      Criticality: StatusCriticality,
+        Label : '{i18n>Status}',
 
-    },
-    {
-      Position   : 30,
-      Value      : rag,
-      Criticality: ragCriticality
     },
     {
       Position     : 40,
       Value        : completionPercent,
-      Label        : 'Progress',
+      Label        : '{i18n>Progress}',
       Criticality  : progressCriticality
     },
     {
       Position: 50,
       Value   : totalRollouts,
-      Label   : 'Total Rollouts'
+      Label   : '{i18n>TotalRollouts}'
     },
     {
       Position: 60,
       Value   : inProgressRollouts,
-      Label   : 'In Progress'
+      Label   : '{i18n>InProgress}'
     }
     ],
     UI.SelectionPresentationVariant #tableView1 : {
@@ -68,9 +65,7 @@ annotate service.Waves with @(
         Text : 'Table View 1',
     },
     UI.SelectionFields : [
-        name,
-        status,
-        rag,
+        
     ],
     UI.Facets : [
         {
@@ -129,18 +124,89 @@ annotate service.Waves with @(
         TargetValue : 100,
         Visualization : #Progress,
     },
+    UI.PresentationVariant #vh_Waves_name : {
+        $Type : 'UI.PresentationVariantType',
+        SortOrder : [
+            {
+                $Type : 'Common.SortOrderType',
+                Property : name,
+                Descending : false,
+            },
+        ],
+    },
+    UI.PresentationVariant #vh_Waves_status : {
+        $Type : 'UI.PresentationVariantType',
+        SortOrder : [
+            {
+                $Type : 'Common.SortOrderType',
+                Property : status,
+                Descending : false,
+            },
+        ],
+    },
 );
 
 annotate service.Waves with {
-    rag @Common.Label : 'rag'
+    rag @(
+        Common.Label : '{i18n>Rag}',
+        Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'Waves',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : rag,
+                    ValueListProperty : 'rag',
+                },
+            ],
+            Label : '{i18n>Raglabel}',
+        },
+        Common.ValueListWithFixedValues : true,
+    )
 };
 
 annotate service.Waves with {
-    status @Common.Label : 'status'
+    status @(
+        Common.Label : '{i18n>Status}',
+        Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'Waves',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : status,
+                    ValueListProperty : 'status',
+                },
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    ValueListProperty : 'name',
+                    LocalDataProperty : name,
+                },
+            ],
+            Label : 'status',
+        },
+        Common.ValueListWithFixedValues : true,
+        )
 };
 
 annotate service.Waves with {
-    name @Common.Label : 'name'
+    name @(
+        Common.Label : '{i18n>Name1}',
+        Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'Waves',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : name,
+                    ValueListProperty : 'name',
+                },
+            ],
+            Label : '{i18n>Namelabel}',
+            PresentationVariantQualifier : 'vh_Waves_name',
+        },
+        Common.ValueListWithFixedValues : true,
+    )
 };
 
 annotate service.Rollouts with @(
@@ -237,6 +303,25 @@ annotate service.Rollouts with @(
             Target : 'mocks/@UI.LineItem#mocklist',
         },
     ],
+    UI.SelectionFields #filterBarMacro : [
+        
+    ],
+    UI.LineItem #tableMacro : [
+        {
+            $Type : 'UI.DataField',
+            Value : name,
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : startDate,
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : status,
+            Criticality : StatusCriticality,
+            CriticalityRepresentation : #WithIcon,
+        },
+    ],
 );
 
 annotate service.Mocks with @(
@@ -281,6 +366,27 @@ annotate service.Mocks with @(
             Label : 'streams',
             ID : 'streams',
             Target : 'streams/@UI.LineItem#streams',
+        },
+    ],
+    UI.SelectionFields #filterBarMacro : [
+        
+    ],
+    UI.LineItem #tableMacro : [
+        {
+            $Type : 'UI.DataField',
+            Value : name,
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : Status,
+            Criticality : StatusCriticality,
+            CriticalityRepresentation : #WithoutIcon,
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : completionPercent,
+            Criticality : completionPercent,
+            CriticalityRepresentation : #WithIcon,
         },
     ],
 );
@@ -331,10 +437,99 @@ annotate service.Streams with @(
             Target : 'objects/@UI.LineItem#objects',
         },
     ],
+    UI.LineItem #tableMacro : [
+        {
+            $Type : 'UI.DataField',
+            Value : objects.stream.name,
+            Label : 'name',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : objects.stream.inProgress,
+            Label : 'inProgress',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : objects.stream.completed,
+            Label : 'completed',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : objects.stream.totalObjects,
+            Label : 'totalObjects',
+        },
+    ],
+    UI.LineItem #tableMacro1 : [
+        {
+            $Type : 'UI.DataField',
+            Value : name,
+            Label : 'name',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : status,
+            Label : 'status',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : inProgress,
+            Label : 'inProgress',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : completed,
+            Label : 'completed',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : totalObjects,
+            Label : 'totalObjects',
+        },
+    ],
+    UI.LineItem #tableMacro2 : [
+        {
+            $Type : 'UI.DataField',
+            Value : name,
+            Label : 'name',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : status,
+            Label : 'status',
+            Criticality : StatusCriticality,
+            CriticalityRepresentation : #WithIcon,
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : inProgress,
+            Label : 'inProgress',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : completed,
+            Label : 'completed',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : totalObjects,
+            Label : 'totalObjects',
+        },
+    ],
 );
 
 annotate service.Objects with @(
     UI.LineItem #objects : [
     ]
 );
+
+annotate service.Rollouts with {
+    status @(
+        Common.Label : '{i18n>Status}',
+        Common.ExternalID : status,
+        )
+};
+
+annotate service.Rollouts with {
+    name @Common.ExternalID : name
+};
 

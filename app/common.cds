@@ -2,7 +2,7 @@
   Common Annotations shared by all apps
 */
 
-using { sap.capire.dmd_sp_2 as my } from '../db/schema';
+using { sap.capire.dmd as my } from '../db/schema';
 using { sap.common } from '@sap/cds/common';
 
 ////////////////////////////////////////////////////////////////////////////

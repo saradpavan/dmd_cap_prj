@@ -11,8 +11,14 @@ module.exports = class DatamigrationService extends cds.ApplicationService { ini
         RolloutCountries,
         Mocks,
         MockStreams,
-        MockStreamObjects
+        MockStreamObjects,
+        Users
     } = this.entities;
+
+    //  this.on('READ', 'Users', async (req) => {
+    //         return SELECT.from(Users); // fetch all users
+    //     });
+
 
     this.on('READ', 'StatusValues', (req) => {
         return [
@@ -22,6 +28,22 @@ module.exports = class DatamigrationService extends cds.ApplicationService { ini
             { code: 'YET_TO_START'}
         ]
     })
+
+        this.on("login", async (req) => {
+            console.log('op');
+          const { username, password } = req.data;
+          console.log("Login attempt:", username, password);
+
+          const user = await SELECT.one
+            .from(Users)
+            .where({ username, active: true });
+          console.log("User found:", user);
+
+          if (!user) return false; // instead of reject
+          if (user.password !== password) return false;
+
+          return true;
+        });
 
     // 🚫 Block all non-READ operations (extra safety)
     const rejectWrite = req =>

@@ -1,0 +1,6 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:macros="sap.fe.macros" xmlns:html="http://www.w3.org/1999/xhtml" controllerName="project1.ext.view.Mocks">
+    <macros:Page id="Page" title="mocks_page">
+        <macros:FilterBar id="FilterBar" metaPath="mocks/@com.sap.vocabularies.UI.v1.SelectionFields#filterBarMacro"/>
+        <macros:Table id="Table" metaPath="mocks/@com.sap.vocabularies.UI.v1.LineItem#tableMacro" filterBar="FilterBar" header="{i18n>mocks}"/>
+    </macros:Page>
+</mvc:View>

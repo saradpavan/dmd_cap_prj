@@ -4,13 +4,15 @@
   "description": "A simple CAP project.",
   "dependencies": {
     "@cap-js/postgres": "^2.1.2",
-    "@sap/cds": "^9",
+    "@sap/cds": "^9.6.1",
+    "@sap/cds-dk": "^9.6.1",
     "express": "^4",
-    "pg": "^8.16.3"
+    "pg": "^8.17.1"
   },
   "scripts": {
     "start": "cds-serve",
-    "watch-project1": "cds watch --open project1/index.html?sap-ui-xx-viewCache=false --livereload false"
+    "watch-project1": "cds watch --open project1/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-project2": "cds watch --open sap.capire.dmdsp2.project2/index.html?sap-ui-xx-viewCache=false --livereload false"
   },
   "private": true,
   "cds": {
@@ -20,7 +22,7 @@
         "credentials": {
           "host": "localhost",
           "port": 5432,
-          "database": "dmd_db_1",
+          "database": "dmd_db_v3",
           "user": "postgres",
           "password": "Pavan1234"
         }
@@ -34,6 +36,7 @@
     "cds-plugin-ui5": "^0.13.0"
   },
   "sapux": [
-    "app/project1"
+    "app/project1",
+    "app/project2"
   ]
 }
